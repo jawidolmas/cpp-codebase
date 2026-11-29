@@ -31,8 +31,12 @@ bfs::bfs(){
 void bfs::create(){
     std::queue<node*> q1;
     char value; 
-    std::cout << "Enter the root of the tree: ";
+    std::cout << "Enter the root of the tree(x = leaf/null): ";
     std::cin >> value;
+    if(value == 'x'){
+        std::cout << "x typed. returning\n";
+        return;
+    }
     node* temp, *p;
     temp = new node;
     temp->data = value;
