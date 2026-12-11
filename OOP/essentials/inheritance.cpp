@@ -23,6 +23,20 @@
 * it is accessible from everywhere. if dog1.age would work, then our own policy that protected members only and only works inside the class would fail. 
 * The same works for private too. if we have a private member secretDog, and inside Golden, we have a Dog dog1, dog1.secretDog will create an ERROR. again "Being member does not mean being accessible any where"
 
+* the inheritance specifier does not usually change what the immediate derived class can access inside its own member functions. Golden can use dog's public and protected members whether it inherits public, protected, or private.
+* What changes is the access level those inherited members have as members of Golden — which affects outside code, further-derived classes, and conversions
+* 
+* In here, if Golden : private Dog: Here bark() was public in dog, but private inheritance makes it a private member of Golden. 
+* Since it is now Golden's own private member, Golden's member functions can access it. Outside code cannot, and a further-derived class cannot.
+*
+* Inheritance access table
+* ------------------------
+* Base member  | public inherit | protected inherit | private inherit
+* -------------+----------------+-------------------+----------------
+* public       | public         | becomes protected         | becomes private
+* protected    | protected      | becomes protected         | becomes private
+* private      | inaccessible   | inaccessible              | inaccessible
+*
 */
 
 
