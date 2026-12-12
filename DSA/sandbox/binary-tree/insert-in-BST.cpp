@@ -31,7 +31,18 @@ bst::bst(){
 }
 
 bst::~bst(){
-
+    std::queue<node*> q1;
+    node * current;
+    if(root == nullptr){
+        return;
+    }
+    q1.push(root);
+    while(!q1.empty()){
+        current = q1.front(); q1.pop();
+        if(current->left) q1.push(current->left);
+        if(current->right) q1.push(current->right);
+        delete current;
+    }
 }
 
 void bst::insert(int key){
@@ -68,6 +79,8 @@ void bst::insert(int key){
                 }
             }else{
                 std::cout << "Key '" << key << "' already exist in tree\n";
+                delete temp;
+                temp = nullptr;
                 return;
             }
         }
